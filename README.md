@@ -35,3 +35,5 @@ You can add or modify user records in the web interface easily.
 The `seed/traveler.ldif` file will be loaded by the `slapd` when it starts.
 
 You can find the initial users including their uid and password in `seed/traveler.ldif`. Those users are available when the tranveler service uses the ldap service on the docker instance for authentication. You can add more users in the `traveler.ldif` file for testing.
+
+Anonymous (unauthenticated) binds are allowed to search and read directory entries; `seed/acl-anonymous-search.ldif` sets this ACL. The `userPassword` attribute stays protected and is never readable, including by the owning user or an anonymous bind — only usable to verify a bind. Like the rest of `seed/`, this file is only applied the first time `slapd` initializes its database, so an existing container needs to be recreated (`docker compose down` then `up`) to pick it up.
